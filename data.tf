@@ -5,8 +5,10 @@ data "aws_ami" "this" {
 
   most_recent = true
   owners      = [try(var.account_ids_lookup[var.ami_owner], var.ami_owner)]
-  tags = {
-    is-production = false # based on environment
+  
+  filter {
+    name   = "tag:is-production"
+    values = ["false"]
   }
 
   filter {
