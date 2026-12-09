@@ -20,7 +20,7 @@ resource "aws_instance" "this" {
   metadata_options {
     #checkov:skip=CKV_AWS_79:This isn't enabled in every environment, so we can't enforce it
     http_endpoint = coalesce(var.instance.metadata_endpoint_enabled, "enabled")
-    http_tokens   = coalesce(var.instance.metadata_options_http_tokens, "required") 
+    http_tokens   = coalesce(var.instance.metadata_options_http_tokens, "required")
   }
 
   root_block_device {
