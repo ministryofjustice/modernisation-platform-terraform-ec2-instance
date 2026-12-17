@@ -73,7 +73,7 @@ resource "aws_instance" "this" {
   }
 
   dynamic "cpu_options" {
-    for_each = var.instance.cpu_options != null ? [var.options.cpu_options] : []
+    for_each = var.instance.cpu_options != null ? [var.instance.cpu_options] : []
     content {
       core_count            = each.value.core_count
       nested_virtualization = each.value.nested_virtualization
