@@ -71,8 +71,13 @@ variable "name" {
 variable "instance" {
   description = "EC2 instance settings, see aws_instance documentation"
   type = object({
-    associate_public_ip_address  = optional(bool, false)
-    ami                          = optional(string) # use ami_name instead unless ami has been deleted
+    associate_public_ip_address = optional(bool, false)
+    ami                         = optional(string) # use ami_name instead unless ami has been deleted
+    cpu_options = optional(object({
+      core_count            = optional(number)
+      nested_virtualization = optional(number)
+      threads_per_core      = optional(number)
+    }))
     disable_api_termination      = optional(bool)
     disable_api_stop             = optional(bool)
     ebs_optimized                = optional(bool)

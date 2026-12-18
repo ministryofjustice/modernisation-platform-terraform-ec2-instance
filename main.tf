@@ -72,6 +72,15 @@ resource "aws_instance" "this" {
     }
   }
 
+  dynamic "cpu_options" {
+    for_each = var.instance.cpu_options != null ? [var.instance.cpu_options] : []
+    content {
+      core_count            = cpu_options.value.core_count
+      nested_virtualization = cpu_options.value.nested_virtualization
+      threads_per_core      = cpu_options.value.threads_per_core
+    }
+  }
+
   dynamic "private_dns_name_options" {
     for_each = var.instance.private_dns_name_options != null ? [var.instance.private_dns_name_options] : []
     content {
